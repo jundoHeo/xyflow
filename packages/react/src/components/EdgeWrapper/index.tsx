@@ -224,6 +224,7 @@ function EdgeWrapper<EdgeType extends Edge = Edge>({
             deletable={edge.deletable ?? true}
             label={edge.label}
             labelStyle={edge.labelStyle}
+            labelScale={edge.labelScale}
             labelShowBg={edge.labelShowBg}
             labelBgStyle={edge.labelBgStyle}
             labelBgPadding={edge.labelBgPadding}

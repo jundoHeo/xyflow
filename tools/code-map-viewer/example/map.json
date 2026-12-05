@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "title": "가상 예제: 입력 정규화와 저장",
+  "snapshot": {
+    "revision": null,
+    "dirty": false,
+    "analyzedAt": "2026-12-03T23:54:06.047727+00:00"
+  },
+  "scope": {
+    "entrypoints": ["Pipeline::Process(Frame)"],
+    "included": ["Pipeline.cpp: Pipeline의 처리와 정규화"],
+    "excluded": ["Save의 외부 구현"],
+    "limitations": ["가상의 최소 C++ 예제이며 저장 구현과 런타임 값은 분석하지 않았다."]
+  },
+  "sources": [
+    {
+      "path": "Pipeline.cpp",
+      "sha256": "e66fcb62c23d1698263b23e2a7132f7544eac2796b5a5b0e063e1605f49da3d1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "feature",
+      "kind": "group",
+      "label": "입력 처리",
+      "summary": "입력을 확인하고 변환한 뒤 외부 저장 함수에 전달한다.",
+      "parentId": null,
+      "detailLevel": 0,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 8,
+          "endLine": 23
+        }
+      ]
+    },
+    {
+      "id": "module",
+      "kind": "module",
+      "label": "Pipeline.cpp",
+      "summary": "가상 예제의 처리 모듈.",
+      "parentId": "feature",
+      "detailLevel": 1,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 8,
+          "endLine": 23
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "kind": "type",
+      "label": "Pipeline",
+      "summary": "음수 입력을 거부하고 유효한 값을 두 배로 변환한다.",
+      "parentId": "module",
+      "detailLevel": 2,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 8,
+          "endLine": 23
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "kind": "function",
+      "label": "Pipeline::Process(Frame)",
+      "summary": "입력 검증, 정규화, 저장 호출을 수행한다.",
+      "parentId": "pipeline",
+      "detailLevel": 3,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 10,
+          "endLine": 16
+        }
+      ],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "Frame"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "return",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "normalize",
+      "kind": "function",
+      "label": "Pipeline::Normalize(Frame)",
+      "summary": "복사된 프레임의 값을 두 배로 만들고 반환한다.",
+      "parentId": "pipeline",
+      "detailLevel": 3,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 19,
+          "endLine": 22
+        }
+      ],
+      "inputs": [
+        {
+          "name": "frame",
+          "type": "Frame"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "return",
+          "type": "Frame"
+        }
+      ]
+    },
+    {
+      "id": "process.input",
+      "kind": "value",
+      "label": "input: Frame",
+      "summary": "값으로 전달된 처리 입력.",
+      "parentId": "process",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 10,
+          "endLine": 10
+        }
+      ]
+    },
+    {
+      "id": "process.check",
+      "kind": "decision",
+      "label": "input.value < 0",
+      "summary": "입력의 value가 음수인지 검사한다.",
+      "parentId": "process",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 11,
+          "endLine": 11
+        }
+      ]
+    },
+    {
+      "id": "process.reject",
+      "kind": "operation",
+      "label": "return false",
+      "summary": "유효하지 않은 입력을 실패로 반환한다.",
+      "parentId": "process",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 12,
+          "endLine": 12
+        }
+      ]
+    },
+    {
+      "id": "process.transform",
+      "kind": "operation",
+      "label": "Normalize(input)",
+      "summary": "정규화를 호출해 normalized를 만든다.",
+      "parentId": "process",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 14,
+          "endLine": 14
+        }
+      ]
+    },
+    {
+      "id": "process.normalized",
+      "kind": "value",
+      "label": "normalized: Frame",
+      "summary": "정규화 함수의 반환값.",
+      "parentId": "process",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 14,
+          "endLine": 14
+        }
+      ]
+    },
+    {
+      "id": "process.save",
+      "kind": "operation",
+      "label": "return Save(normalized)",
+      "summary": "저장 결과를 처리 결과로 반환한다.",
+      "parentId": "process",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 15,
+          "endLine": 15
+        }
+      ]
+    },
+    {
+      "id": "normalize.input",
+      "kind": "value",
+      "label": "frame: Frame",
+      "summary": "정규화 함수에 복사된 입력.",
+      "parentId": "normalize",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 19,
+          "endLine": 19
+        }
+      ]
+    },
+    {
+      "id": "normalize.multiply",
+      "kind": "operation",
+      "label": "frame.value *= 2",
+      "summary": "로컬 복사본의 value를 두 배로 갱신한다.",
+      "parentId": "normalize",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 20,
+          "endLine": 20
+        }
+      ]
+    },
+    {
+      "id": "normalize.output",
+      "kind": "value",
+      "label": "return frame",
+      "summary": "변환된 프레임을 반환한다.",
+      "parentId": "normalize",
+      "detailLevel": 4,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 21,
+          "endLine": 21
+        }
+      ]
+    },
+    {
+      "id": "external.save",
+      "kind": "boundary",
+      "label": "Save(const Frame&)",
+      "summary": "선언과 호출부만 확인했으며 구현은 분석 범위 밖이다.",
+      "parentId": null,
+      "detailLevel": 0,
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 6,
+          "endLine": 6
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "call.normalize",
+      "source": "process",
+      "target": "normalize",
+      "kind": "call",
+      "label": "Normalize(input) 호출",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 14,
+          "endLine": 14
+        }
+      ]
+    },
+    {
+      "id": "call.save",
+      "source": "process",
+      "target": "external.save",
+      "kind": "call",
+      "label": "Save(normalized) 호출",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 15,
+          "endLine": 15
+        }
+      ]
+    },
+    {
+      "id": "data.argument",
+      "source": "process.input",
+      "target": "normalize.input",
+      "kind": "data",
+      "label": "input → frame",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 14,
+          "endLine": 14
+        }
+      ],
+      "data": {
+        "name": "input",
+        "type": "Frame"
+      }
+    },
+    {
+      "id": "data.return",
+      "source": "normalize.output",
+      "target": "process.normalized",
+      "kind": "data",
+      "label": "frame 반환 → normalized",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 14,
+          "endLine": 14
+        }
+      ],
+      "data": {
+        "name": "frame",
+        "type": "Frame"
+      }
+    },
+    {
+      "id": "data.save",
+      "source": "process.normalized",
+      "target": "external.save",
+      "kind": "data",
+      "label": "normalized를 Save에 전달",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 15,
+          "endLine": 15
+        }
+      ],
+      "data": {
+        "name": "normalized",
+        "type": "Frame"
+      }
+    },
+    {
+      "id": "data.check",
+      "source": "process.input",
+      "target": "process.check",
+      "kind": "data",
+      "label": "입력 value 검사",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 11,
+          "endLine": 11
+        }
+      ],
+      "data": {
+        "name": "input.value",
+        "type": "int"
+      }
+    },
+    {
+      "id": "control.reject",
+      "source": "process.check",
+      "target": "process.reject",
+      "kind": "control",
+      "label": "음수 입력",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 11,
+          "endLine": 11
+        }
+      ],
+      "condition": "input.value < 0: True"
+    },
+    {
+      "id": "control.accept",
+      "source": "process.check",
+      "target": "process.transform",
+      "kind": "control",
+      "label": "유효한 입력",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 11,
+          "endLine": 11
+        }
+      ],
+      "condition": "input.value < 0: False"
+    },
+    {
+      "id": "control.save",
+      "source": "process.transform",
+      "target": "process.save",
+      "kind": "control",
+      "label": "정규화 후 저장",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 15,
+          "endLine": 15
+        }
+      ]
+    },
+    {
+      "id": "data.multiply",
+      "source": "normalize.input",
+      "target": "normalize.multiply",
+      "kind": "data",
+      "label": "frame.value 읽기·갱신",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 20,
+          "endLine": 20
+        }
+      ],
+      "data": {
+        "name": "frame.value",
+        "type": "int"
+      }
+    },
+    {
+      "id": "data.output",
+      "source": "normalize.multiply",
+      "target": "normalize.output",
+      "kind": "data",
+      "label": "갱신한 frame 반환",
+      "confidence": "verified",
+      "evidence": [
+        {
+          "path": "Pipeline.cpp",
+          "startLine": 21,
+          "endLine": 21
+        }
+      ],
+      "data": {
+        "name": "frame",
+        "type": "Frame"
+      }
+    }
+  ],
+  "unknowns": []
+}

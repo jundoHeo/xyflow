@@ -15,6 +15,7 @@ function createBezierEdge(params: { isInternal: boolean }) {
     targetPosition = Position.Top,
     label,
     labelStyle,
+    labelScale,
     labelShowBg,
     labelBgStyle,
     labelBgPadding,
@@ -45,6 +46,7 @@ function createBezierEdge(params: { isInternal: boolean }) {
         labelY={labelY}
         label={label}
         labelStyle={labelStyle}
+        labelScale={labelScale}
         labelShowBg={labelShowBg}
         labelBgStyle={labelBgStyle}
         labelBgPadding={labelBgPadding}

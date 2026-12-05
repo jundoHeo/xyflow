@@ -15,6 +15,8 @@ export { ViewportPortal } from './components/ViewportPortal';
 export { useReactFlow } from './hooks/useReactFlow';
 export { useUpdateNodeInternals } from './hooks/useUpdateNodeInternals';
 export { useViewport } from './hooks/useViewport';
+export { useSemanticZoom, type UseSemanticZoomOptions } from './hooks/useSemanticZoom';
+export { SemanticZoomContent, type SemanticZoomContentProps } from './components/SemanticZoomContent';
 export { useKeyPress } from './hooks/useKeyPress';
 export { useNodesState, useEdgesState } from './hooks/useNodesEdgesState';
 export {
@@ -142,3 +144,21 @@ export {
 } from '@xyflow/system';
 
 export { addEdge, reconnectEdge } from './utils/edges';
+
+export {
+  createSemanticZoomModel,
+  getSemanticZoomRange,
+  getSemanticEdgeMetrics,
+  projectSemanticZoom,
+  resolveSemanticZoom,
+  type SemanticNode,
+  type SemanticEdge,
+  type SemanticBox,
+  type SemanticLayoutOptions,
+  type SemanticLayoutContext,
+  type SemanticLayoutResult,
+  type SemanticZoomModel,
+  type SemanticZoomOptions,
+  type SemanticProjectedEdge,
+  type SemanticProjection,
+} from '@xyflow/system';

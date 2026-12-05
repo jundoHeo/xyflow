@@ -13,3 +13,5 @@ stats.html
 .turbo
 .rollup.cache
 *.tgz
+# Local verification inputs and outputs may contain proprietary code.
+/.semantic-local/

@@ -13,6 +13,7 @@ function createSmoothStepEdge(params: { isInternal: boolean }) {
     targetY,
     label,
     labelStyle,
+    labelScale,
     labelShowBg,
     labelBgStyle,
     labelBgPadding,
@@ -47,6 +48,7 @@ function createSmoothStepEdge(params: { isInternal: boolean }) {
         labelY={labelY}
         label={label}
         labelStyle={labelStyle}
+        labelScale={labelScale}
         labelShowBg={labelShowBg}
         labelBgStyle={labelBgStyle}
         labelBgPadding={labelBgPadding}

@@ -1,0 +1,508 @@
+@import '@xyflow/react/dist/style.css';
+@import '@xyflow/react/xy-theme.css';
+
+/* App layout only. React Flow nodes, edges, controls and minimap use its original stylesheet. */
+:root {
+  font-family: Arial, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  font-size: 16px;
+  color: #e6e7ea;
+  background: #101012;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.workspace {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-height: 520px;
+}
+.graph-area {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+}
+.detail-panel {
+  width: 340px;
+  flex-shrink: 0;
+  overflow: auto;
+  border-left: 1px solid #303238;
+  padding: 18px;
+}
+.detail-panel h1 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.detail-panel h2 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 22px 0 10px;
+  overflow-wrap: anywhere;
+}
+.detail-panel h3 {
+  font-size: 14px;
+  margin: 22px 0 10px;
+}
+.detail-panel h4 {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.detail-panel p,
+.detail-panel li {
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.detail-panel ul {
+  padding-left: 20px;
+}
+.detail-panel small {
+  font-size: 12px;
+}
+.detail-panel pre {
+  font-size: 12px;
+  overflow: auto;
+  max-height: 420px;
+  line-height: 1.8;
+  border: 1px solid #303238;
+  padding: 8px;
+  background: #1a1b1e;
+}
+.tools-panel {
+  background: #141519;
+  border: 1px solid #303238;
+  padding: 8px;
+  max-width: calc(100% - 32px);
+}
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tools-panel .tool-row > input {
+  width: 210px;
+  max-width: 100%;
+  padding: 4px;
+}
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.tools-panel label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.search-results {
+  display: flex;
+  flex-direction: column;
+  max-height: 250px;
+  overflow: auto;
+  margin-top: 6px;
+  border: 1px solid #303238;
+}
+.search-results button {
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 6px;
+}
+.search-results p {
+  padding: 6px;
+}
+.status-panel {
+  background: #141519;
+  padding: 4px 6px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.area-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.area-list button {
+  text-align: left;
+}
+.scope-detail {
+  border-top: 1px solid #303238;
+  padding-top: 16px;
+  margin-top: 24px;
+}
+.scope-detail summary {
+  cursor: pointer;
+}
+.scope-detail code {
+  font-size: 11px;
+}
+.evidence-list details {
+  margin: 12px 0;
+}
+.evidence-list summary {
+  cursor: pointer;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.evidence-list pre {
+  padding: 8px 0;
+}
+.source-line {
+  display: flex;
+}
+.line-number {
+  width: 35px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 8px;
+  color: #777;
+  user-select: none;
+}
+.source-line code {
+  padding-right: 10px;
+}
+.empty-state {
+  padding: 30px;
+}
+.empty-state h1 {
+  font-size: 20px;
+}
+/* Normalize native borders and handles through transforms: browsers clamp
+   fractional CSS border widths before the viewport transform is applied. */
+.semantic-node::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--semantic-screen-width);
+  height: var(--semantic-screen-height);
+  border: 1px solid;
+  border-color: inherit;
+  border-radius: 8px;
+  transform: scale(var(--semantic-screen-scale));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.semantic-node.selectable:focus::after {
+  box-shadow: 0 0 0 4px var(--xy-theme-color-focus);
+}
+.semantic-node > .react-flow__handle-left {
+  left: 0;
+  transform: translate(-50%, -50%) scale(var(--semantic-screen-scale));
+}
+.semantic-node > .react-flow__handle-right {
+  right: 0;
+  transform: translate(50%, -50%) scale(var(--semantic-screen-scale));
+}
+
+/* Keep the app controls inside the viewport; the canvas gets the remaining space. */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.workspace {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+.graph-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.canvas-frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.tools-panel {
+  position: relative;
+  flex: none;
+  margin: 0;
+  max-width: none;
+  padding: 8px 10px;
+  border-width: 0 0 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  z-index: 12;
+}
+.tools-panel .tool-row {
+  width: 100%;
+  gap: 6px;
+}
+.tools-panel .tool-row > input {
+  flex: 1;
+  min-width: 100px;
+  max-width: 260px;
+  width: auto;
+}
+.tools-panel button,
+.tools-panel input,
+.detail-heading button {
+  font: inherit;
+  font-size: 12px;
+  min-height: 28px;
+}
+.tools-panel input[type='checkbox'] {
+  min-height: 0;
+  vertical-align: middle;
+  margin: 0 4px 0 0;
+}
+.filter-row {
+  margin: 0;
+  gap: 6px 10px;
+}
+.tools-panel label {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+.status-readout {
+  font-size: 11px;
+  color: #a9abb3;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.search-results {
+  position: absolute;
+  top: 39px;
+  left: 10px;
+  width: min(420px, calc(100% - 20px));
+  max-height: min(240px, 40dvh);
+  margin: 0;
+  background: #141519;
+  z-index: 20;
+}
+.detail-panel {
+  display: none;
+  width: clamp(240px, 24vw, 300px);
+  padding: 14px;
+  min-height: 0;
+}
+.detail-panel.open {
+  display: block;
+}
+.detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: sticky;
+  top: -14px;
+  background: #101012;
+  padding: 10px 0;
+  z-index: 1;
+}
+.detail-heading h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.react-flow__controls,
+.react-flow__minimap {
+  margin: 8px;
+}
+.offscreen-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+.offscreen-marker {
+  position: absolute;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 7px;
+  font-size: 11px;
+  border: 1px solid #555861;
+  border-radius: 6px;
+  color: #eee;
+  background: #1a1b1ef2;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 7px #0006;
+}
+.offscreen-marker:hover,
+.offscreen-marker:focus-visible {
+  border-color: var(--xy-theme-primary, #ff0073);
+  outline: none;
+}
+.offscreen-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.offscreen-count {
+  font-size: 10px;
+  color: #bbb;
+  flex: none;
+}
+.offscreen-menu {
+  position: absolute;
+  width: min(260px, calc(100% - 16px));
+  max-height: min(260px, calc(100% - 32px));
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid #555861;
+  border-radius: 7px;
+  background: #141519;
+  box-shadow: 0 4px 18px #0008;
+  pointer-events: auto;
+  z-index: 2;
+}
+.offscreen-menu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 4px;
+}
+.offscreen-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.offscreen-menu-heading button {
+  width: auto;
+  padding: 2px 5px;
+}
+@media (max-width: 1000px) {
+  .detail-panel.open {
+    position: absolute;
+    right: 8px;
+    top: 118px;
+    bottom: 112px;
+    width: min(300px, calc(100% - 24px));
+    border: 1px solid #303238;
+    border-radius: 8px;
+    background: #101012;
+    z-index: 15;
+    box-shadow: 0 4px 24px #0009;
+  }
+  .detail-heading {
+    top: -14px;
+  }
+  .tools-panel {
+    gap: 6px 10px;
+  }
+}
+@media (max-width: 480px) {
+  .tools-panel {
+    padding: 6px;
+    gap: 5px 8px;
+  }
+  .tools-panel .tool-row {
+    gap: 4px;
+  }
+  .tools-panel button {
+    padding: 3px 5px;
+  }
+  .tools-panel label {
+    font-size: 11px;
+  }
+  .filter-row {
+    gap: 4px 7px;
+  }
+  .status-readout {
+    font-size: 10px;
+  }
+  .detail-panel.open {
+    top: 156px;
+    bottom: 90px;
+  }
+  .search-results {
+    left: 6px;
+    max-height: 35dvh;
+  }
+}
+@media (max-height: 480px) {
+  .detail-panel.open {
+    top: 90px;
+    bottom: 20px;
+  }
+  .tools-panel {
+    padding: 4px 6px;
+    gap: 3px 8px;
+  }
+  .tools-panel button,
+  .tools-panel .tool-row > input {
+    min-height: 24px;
+  }
+  .status-readout {
+    display: none;
+  }
+}
+
+.semantic-node > .react-flow__handle-top {
+  top: 0;
+  transform: translate(-50%, -50%) scale(var(--semantic-screen-scale));
+}
+.semantic-node > .react-flow__handle-bottom {
+  bottom: 0;
+  transform: translate(-50%, 50%) scale(var(--semantic-screen-scale));
+}
+.code-role {
+  display: block;
+  font-size: 0.8em;
+  opacity: 0.7;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+.layout-key {
+  font-size: 10px;
+  color: #c6a7f5;
+  white-space: normal;
+  line-height: 1.4;
+}
+.diagram-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.tools-panel select {
+  font: inherit;
+  font-size: 12px;
+  min-height: 28px;
+  margin-left: 4px;
+  max-width: 105px;
+}
+/* Changing node counts or zoom digits must not resize the canvas mid-gesture. */
+.status-readout {
+  flex: none;
+  width: 220px;
+  max-width: 100%;
+  height: 14px;
+  line-height: 14px;
+  overflow: hidden;
+  text-align: right;
+}
+.layout-key {
+  flex: 1 1 280px;
+}

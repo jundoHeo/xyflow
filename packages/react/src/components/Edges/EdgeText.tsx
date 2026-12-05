@@ -3,6 +3,7 @@ import cc from 'classcat';
 import type { Rect } from '@xyflow/system';
 
 import type { EdgeTextProps } from '../../types';
+import { EdgeLabelRenderer } from '../EdgeLabelRenderer';
 
 const defaultLabelBgPadding: [number, number] = [2, 4];
 
@@ -11,6 +12,7 @@ function EdgeTextComponent({
   y,
   label,
   labelStyle,
+  labelScale,
   labelShowBg = true,
   labelBgStyle,
   labelBgPadding = defaultLabelBgPadding,
@@ -20,6 +22,7 @@ function EdgeTextComponent({
   ...rest
 }: EdgeTextProps) {
   const [edgeTextBbox, setEdgeTextBbox] = useState<Rect>({ x: 1, y: 0, width: 0, height: 0 });
+  const scale = typeof labelScale === 'number' && Number.isFinite(labelScale) && labelScale > 0 ? labelScale : 1;
   const edgeTextClasses = cc(['react-flow__edge-textwrapper', className]);
   const edgeTextRef = useRef<SVGTextElement | null>(null);
 
@@ -34,15 +37,70 @@ function EdgeTextComponent({
         height: textBbox.height,
       });
     }
-  }, [label]);
+  }, [label, labelStyle, labelScale]);
 
   if (!label) {
     return null;
   }
 
+  // Deep SVG transforms can corrupt glyph bounds even with inverse scaling.
+  // The official HTML label layer keeps text shaping in canonical pixels.
+  if (labelScale !== undefined) {
+    return (
+      <EdgeLabelRenderer>
+        <div
+          className={edgeTextClasses}
+          role={rest.role}
+          aria-label={rest['aria-label']}
+          style={{
+            position: 'absolute',
+            zIndex: 1000,
+            width: 'max-content',
+            whiteSpace: 'nowrap',
+            transform: `translate(${x}px, ${y}px) scale(${scale}) translate(-50%, -50%)`,
+            transformOrigin: '0 0',
+            pointerEvents: labelStyle?.pointerEvents ?? 'none',
+          }}
+        >
+          <div
+            className={labelShowBg ? 'react-flow__edge-textbg' : undefined}
+            style={{
+              ...labelBgStyle,
+              fontSize: labelStyle?.fontSize ?? 12,
+              lineHeight: 1.2,
+              padding: labelShowBg ? `${labelBgPadding[1]}px ${labelBgPadding[0]}px` : 0,
+              borderRadius: labelBgBorderRadius,
+              backgroundColor: labelShowBg
+                ? labelBgStyle?.fill === 'none'
+                  ? 'transparent'
+                  : (labelBgStyle?.fill ??
+                    'var(--xy-edge-label-background-color, var(--xy-edge-label-background-color-default))')
+                : undefined,
+            }}
+          >
+            <span
+              className="react-flow__edge-text"
+              style={{
+                ...labelStyle,
+                fontSize: labelStyle?.fontSize ?? 12,
+                color:
+                  labelStyle?.color ??
+                  labelStyle?.fill ??
+                  'var(--xy-edge-label-color, var(--xy-edge-label-color-default))',
+              }}
+            >
+              {label}
+            </span>
+            {children}
+          </div>
+        </div>
+      </EdgeLabelRenderer>
+    );
+  }
+
   return (
     <g
-      transform={`translate(${x - edgeTextBbox.width / 2} ${y - edgeTextBbox.height / 2})`}
+      transform={`translate(${x - (edgeTextBbox.width * scale) / 2} ${y - (edgeTextBbox.height * scale) / 2}) scale(${scale})`}
       className={edgeTextClasses}
       visibility={edgeTextBbox.width ? 'visible' : 'hidden'}
       {...rest}

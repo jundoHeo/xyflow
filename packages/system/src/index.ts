@@ -11,3 +11,4 @@ export * from './changes/create';
 export * from './changes/index';
 export * from './changes/types';
 export * from './changes/utils';
+export * from './semantic-zoom';

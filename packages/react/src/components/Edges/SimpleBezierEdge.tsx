@@ -97,6 +97,7 @@ function createSimpleBezierEdge(params: { isInternal: boolean }) {
     targetPosition,
     label,
     labelStyle,
+    labelScale,
     labelShowBg,
     labelBgStyle,
     labelBgPadding,
@@ -125,6 +126,7 @@ function createSimpleBezierEdge(params: { isInternal: boolean }) {
         labelY={labelY}
         label={label}
         labelStyle={labelStyle}
+        labelScale={labelScale}
         labelShowBg={labelShowBg}
         labelBgStyle={labelBgStyle}
         labelBgPadding={labelBgPadding}

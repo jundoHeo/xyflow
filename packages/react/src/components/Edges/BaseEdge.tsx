@@ -37,6 +37,7 @@ export function BaseEdge({
   labelY,
   label,
   labelStyle,
+  labelScale,
   labelShowBg,
   labelBgStyle,
   labelBgPadding,
@@ -62,6 +63,7 @@ export function BaseEdge({
           y={labelY}
           label={label}
           labelStyle={labelStyle}
+          labelScale={labelScale}
           labelShowBg={labelShowBg}
           labelBgStyle={labelBgStyle}
           labelBgPadding={labelBgPadding}

@@ -28,10 +28,21 @@ export function getPointerPosition(
   };
 }
 
-export const getDimensions = (node: HTMLDivElement): Dimensions => ({
-  width: node.offsetWidth,
-  height: node.offsetHeight,
-});
+const hasSemanticContent = (node: HTMLDivElement): boolean =>
+  Array.from(node.children).some((child) => child.hasAttribute('data-semantic-zoom-content'));
+
+export const getDimensions = (node: HTMLDivElement): Dimensions => {
+  // Semantic nodes declare world dimensions explicitly. offsetWidth/Height round
+  // to integer CSS pixels, losing deep nodes whose world rectangles are < 1px.
+  if (hasSemanticContent(node)) {
+    const width = Number.parseFloat(node.style.width);
+    const height = Number.parseFloat(node.style.height);
+    if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) {
+      return { width, height };
+    }
+  }
+  return { width: node.offsetWidth, height: node.offsetHeight };
+};
 
 export const getHostForElement = (element: HTMLElement | EventTarget | null): Document | ShadowRoot =>
   ((element as Partial<HTMLElement> | null)?.getRootNode?.() as Document | ShadowRoot) || window?.document;
@@ -79,6 +90,9 @@ export const getHandleBounds = (
 
   return Array.from(handles).map((handle): HandleBounds => {
     const handleBounds = handle.getBoundingClientRect();
+    const dimensions = hasSemanticContent(nodeElement)
+      ? { width: handleBounds.width / zoom, height: handleBounds.height / zoom }
+      : getDimensions(handle as HTMLDivElement);
 
     return {
       id: handle.getAttribute('data-handleid'),
@@ -87,7 +101,7 @@ export const getHandleBounds = (
       position: handle.getAttribute('data-handlepos') as unknown as Position,
       x: (handleBounds.left - nodeBounds.left) / zoom,
       y: (handleBounds.top - nodeBounds.top) / zoom,
-      ...getDimensions(handle as HTMLDivElement),
+      ...dimensions,
     };
   });
 };

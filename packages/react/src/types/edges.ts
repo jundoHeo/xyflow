@@ -42,6 +42,13 @@ export type EdgeLabelOptions = {
    * Custom styles to apply to the label.
    */
   labelStyle?: CSSProperties;
+  /** Scale the entire label around its anchor, including text and background.
+   * For semantic zoom use 1 / viewport.zoom with ordinary 12px text/padding,
+   * Scaled labels use EdgeLabelRenderer's HTML layer to avoid SVG glyph/bounds
+   * precision limits at deep zoom. Omit this option for ordinary SVG labels.
+   * @default 1
+   */
+  labelScale?: number;
   labelShowBg?: boolean;
   labelBgStyle?: CSSProperties;
   labelBgPadding?: [number, number];
